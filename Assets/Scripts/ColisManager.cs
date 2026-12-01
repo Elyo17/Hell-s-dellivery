@@ -28,6 +28,7 @@ public class ColisManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+
         meshRenderer = GetComponent<MeshRenderer>();
         max = _Materials.Length;
         Material[] mats = meshRenderer.sharedMaterials;
@@ -36,6 +37,13 @@ public class ColisManager : MonoBehaviour
 
         mats[1] = null;
         mats[2] = null;
+        float numberz = UnityEngine.Random.Range(-0.15f, 0.3f);
+        float numbery = UnityEngine.Random.Range(0, 0.7f);
+        float numberx = UnityEngine.Random.Range(-0.15f, 0.3f);
+
+        transform.localScale += new Vector3(numberx, numbery, numberz);
+
+
 
         meshRenderer.sharedMaterials = mats;
 
@@ -78,7 +86,12 @@ public class ColisManager : MonoBehaviour
         // Modifie la taille globale du système
         particles.transform.localScale = Vector3.one * size;
 
+        ParticleSystem ps = particles.GetComponent<ParticleSystem>();
 
+        if (ps != null)
+        {
+            Destroy(particles, ps.main.duration + ps.main.startLifetime.constantMax);
+        }
 
         //
         if (ratio > 1) Degat(101);
