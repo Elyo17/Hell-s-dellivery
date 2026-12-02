@@ -12,7 +12,7 @@ public class MoverPlayer : MonoBehaviour
     [SerializeField] private Transform cameraTransform;// Pour la caméra enfant
 
     [Header("Réglages")]
-    [SerializeField] private float speed = 3.0f;
+    [SerializeField] private float speed = 20.0f;
     [SerializeField] private float mouseSensitivity = 0.1f;
     [SerializeField] private float maxLookAngle = 85f;
 
@@ -27,7 +27,7 @@ public class MoverPlayer : MonoBehaviour
     }
 
     void OnDisable()
-    { 
+    {
         moveAction.action.Disable();
         lookAction.action.Disable();
     }
@@ -64,7 +64,7 @@ public class MoverPlayer : MonoBehaviour
 
     void Look()
     {
-        Vector2 lookInput= lookAction.action.ReadValue<Vector2>();
+        Vector2 lookInput = lookAction.action.ReadValue<Vector2>();
 
         //Mouvement de la souris pour tourner à gauche ou à droite
         transform.Rotate(Vector3.up, lookInput.x * mouseSensitivity);
