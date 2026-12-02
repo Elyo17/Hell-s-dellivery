@@ -38,7 +38,7 @@ public class MoverPlayer : MonoBehaviour
     }
 
     void OnDisable()
-    { 
+    {
         moveAction.action.Disable();
         lookAction.action.Disable();
         jumpAction.action.Disable();
@@ -94,7 +94,7 @@ public class MoverPlayer : MonoBehaviour
 
     void Look()
     {
-        Vector2 lookInput= lookAction.action.ReadValue<Vector2>();
+        Vector2 lookInput = lookAction.action.ReadValue<Vector2>();
 
         bool isGamepad = lookAction.action.activeControl?.device is Gamepad;
 
