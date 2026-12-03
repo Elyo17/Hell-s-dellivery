@@ -18,6 +18,7 @@ public class MoverPlayer : MonoBehaviour
     [SerializeField] private float speed = 3.0f;
     [SerializeField] private float sprintMultiplier = 1.8f;
     [SerializeField] private float mouseSensitivity = 0.1f;
+    [SerializeField] private float gamepadSensitivity = 180f; // en degrés par seconde
     [SerializeField] private float maxLookAngle = 85f;
 
     [Header("Saut / Gravité")]
@@ -70,7 +71,7 @@ public class MoverPlayer : MonoBehaviour
     }
 
     void OnDisable()
-    { 
+    {
         moveAction.action.Disable();
         lookAction.action.Disable();
         jumpAction.action.Disable();
@@ -134,13 +135,27 @@ public class MoverPlayer : MonoBehaviour
 
     void Look()
     {
-        Vector2 lookInput= lookAction.action.ReadValue<Vector2>();
+        Vector2 lookInput = lookAction.action.ReadValue<Vector2>();
 
-        //Mouvement de la souris pour tourner à gauche ou à droite
-        transform.Rotate(Vector3.up, lookInput.x * mouseSensitivity);
+        bool isGamepad = lookAction.action.activeControl?.device is Gamepad;
 
-        //Mouvement de la souris de haut en bas
-        cameraPitch -= lookInput.y * mouseSensitivity;
+        Vector2 rotation;
+        if (isGamepad)
+        {
+            // Stick : vitesse de rotation (degrés/seconde), indépendante du framerate
+            rotation = lookInput * gamepadSensitivity * Time.deltaTime;
+        }
+        else
+        {
+            // Souris : le delta est déjà le mouvement de la frame, pas de deltaTime
+            rotation = lookInput * mouseSensitivity;
+        }
+
+        // Gauche / droite
+        transform.Rotate(Vector3.up, rotation.x);
+
+        // Haut / bas
+        cameraPitch -= rotation.y;
         cameraPitch = Mathf.Clamp(cameraPitch, -maxLookAngle, maxLookAngle);
         cameraTransform.localRotation = Quaternion.Euler(cameraPitch, 0f, 0f);
     }
