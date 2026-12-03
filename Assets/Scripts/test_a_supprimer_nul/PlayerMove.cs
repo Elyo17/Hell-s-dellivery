@@ -21,8 +21,12 @@ public class PlayerMove : MonoBehaviour
 
     // test
     public InputActionReference takeActionRef;
+    public InputActionReference lightActionRef;
+
     public GameObject goLife;
     private TMPro.TextMeshProUGUI _tLife;
+    private bool light = true;
+    public GameObject goLight;
     // fin test
 
     GameObject colisRegarde;
@@ -49,6 +53,8 @@ public class PlayerMove : MonoBehaviour
         // test 
         takeActionRef.action.performed += ActionColis;
         takeActionRef.action.Enable();
+        lightActionRef.action.performed += ActionLight;
+        lightActionRef.action.Enable();
         // fin test
     }
 
@@ -58,6 +64,8 @@ public class PlayerMove : MonoBehaviour
         lookAction.action.Disable();
         //test
         takeActionRef.action.performed -= ActionColis;
+        lightActionRef.action.performed -= ActionLight;
+
         //fin test
     }
 
@@ -94,6 +102,20 @@ public class PlayerMove : MonoBehaviour
         else PickUp();
     }
 
+    public void ActionLight(InputAction.CallbackContext callbackContext)
+    {
+        if (light == false)
+        {
+            goLight.SetActive(true);
+            light = true;
+        }
+        else
+        {
+            goLight.SetActive(false);
+            light = false;
+        }
+    }
+
     void PickUp()
     {
         if (Physics.Raycast(cam.position, cam.forward, out RaycastHit hit, pickupDistance))
@@ -112,10 +134,11 @@ public class PlayerMove : MonoBehaviour
                     colis.transform.SetParent(cam);
                     colis.transform.localPosition = new Vector3(0.5f, -0.3f, 1f);
                     colis.transform.localRotation = Quaternion.identity;
+                    goLife.SetActive(true);
+
                     colis.GetComponent<ColisManager>().SetOutline(false, true);
 
                     //test
-                    goLife.SetActive(true);
                     //fin test
                 }
             }

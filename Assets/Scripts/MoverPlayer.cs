@@ -1,3 +1,4 @@
+using System.Drawing;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -27,6 +28,32 @@ public class MoverPlayer : MonoBehaviour
     private float cameraPitch = 0f; //angle vertical de la caméra
     private float verticalVelocity = 0f;
 
+    // raph
+
+    public float pickupDistance = 3f;
+
+
+    // test
+    public InputActionReference takeActionRef;
+    public InputActionReference lightActionRef;
+
+    public GameObject goLife;
+    private TMPro.TextMeshProUGUI _tLife;
+    private bool Light = true;
+    public GameObject goLight;
+    // fin test
+    private GameObject colis;
+
+    GameObject colisRegarde;
+    GameObject colisMission;
+
+
+
+
+
+
+
+
 
     void OnEnable()
     {
@@ -34,6 +61,12 @@ public class MoverPlayer : MonoBehaviour
         lookAction.action.Enable();
         jumpAction.action.Enable();
         sprintAction.action.Enable();
+        // test 
+        takeActionRef.action.performed += ActionColis;
+        takeActionRef.action.Enable();
+        lightActionRef.action.performed += ActionLight;
+        lightActionRef.action.Enable();
+        // fin test
     }
 
     void OnDisable()
@@ -42,6 +75,10 @@ public class MoverPlayer : MonoBehaviour
         lookAction.action.Disable();
         jumpAction.action.Disable();
         sprintAction.action.Disable();
+        //test
+        takeActionRef.action.performed -= ActionColis;
+        lightActionRef.action.performed -= ActionLight;
+        //fin test
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -59,6 +96,10 @@ public class MoverPlayer : MonoBehaviour
     {
         Move();
         Look();
+        UpdateOutline();
+        //test
+        if (colis != null) _tLife.text = "vie du colis : " + (colis.GetComponent<ColisManager>().Life).ToString() + " %";
+        //fin test
     }
 
     void Move()
@@ -103,4 +144,138 @@ public class MoverPlayer : MonoBehaviour
         cameraPitch = Mathf.Clamp(cameraPitch, -maxLookAngle, maxLookAngle);
         cameraTransform.localRotation = Quaternion.Euler(cameraPitch, 0f, 0f);
     }
+
+
+
+
+
+
+
+
+
+    //**************** gestion des colis *****************
+
+    public void ActionColis(InputAction.CallbackContext callbackContext)
+    {
+        if (colis != null) Drop();
+        else PickUp();
+    }
+
+    public void ActionLight(InputAction.CallbackContext callbackContext)
+    {
+        if (Light == false)
+        {
+            goLight.SetActive(true);
+            Light = true;
+        }
+        else
+        {
+            goLight.SetActive(false);
+            Light = false;
+        }
+    }
+
+    void PickUp()
+    {
+        if (Physics.Raycast(cameraTransform.position, cameraTransform.forward, out RaycastHit hit, pickupDistance))
+        {
+            if (hit.collider.CompareTag("Colis"))
+            {
+                Rigidbody rb = hit.collider.GetComponentInParent<Rigidbody>();
+
+                if (rb != null)
+                {
+                    colis = rb.gameObject;
+
+                    rb.isKinematic = true;
+                    rb.useGravity = false;
+
+                    colis.transform.SetParent(cameraTransform);
+                    colis.transform.localPosition = new Vector3(0.5f, -0.3f, 1f);
+                    colis.transform.localRotation = Quaternion.identity;
+                    goLife.SetActive(true);
+
+                    colis.GetComponent<ColisManager>().SetOutline(false, true);
+
+                    //test
+                    //fin test
+                }
+            }
+
+        }
+    }
+    void Drop()
+    {
+        colis.transform.SetParent(null);
+
+        Rigidbody rb = colis.GetComponent<Rigidbody>();
+        rb.isKinematic = false;
+        rb.useGravity = true;
+
+        rb.AddForce(((cameraTransform.forward + Vector3.up * 0.3f).normalized) * 5f, ForceMode.Impulse);
+        colis.GetComponent<ColisManager>().SetOutline(false, false);
+
+        //test
+        goLife.SetActive(false);
+        //fin test
+        colis = null;
+    }
+
+    public GameObject getColis() { return colis; }
+
+
+
+
+
+
+
+    void UpdateOutline()
+    {
+        if (colis == null)
+        {
+            GameObject nouveauColis = null;
+
+            if (Physics.Raycast(cameraTransform.position, cameraTransform.forward, out RaycastHit hit, pickupDistance))
+            {
+                if (hit.collider.CompareTag("Colis"))
+                {
+                    ColisManager cm = hit.collider.GetComponent<ColisManager>();
+
+                    if (cm != null)
+                        nouveauColis = hit.collider.gameObject;
+                }
+            }
+
+            if (nouveauColis == colisRegarde)
+                return;
+
+            if (colisRegarde != null)
+                colisRegarde.GetComponent<ColisManager>().SetOutline(false, false);
+
+            colisRegarde = nouveauColis;
+
+            if (colisRegarde != null)
+                colisRegarde.GetComponent<ColisManager>().SetOutline(true, false);
+        }
+    }
+
+    public void enterCar()
+    {
+        if (colisMission != null) colisMission.GetComponent<ColisManager>().SetOutline(false, true);
+    }
+
+    public void exitCar()
+    {
+        if (colisMission != null) colisMission.GetComponent<ColisManager>().SetOutline(false, false);
+    }
+
+    public void setColisMission(GameObject c) { colisMission = c; }
+
+
+
+
+
+
+
+
 }

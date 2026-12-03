@@ -18,7 +18,7 @@ public class locat : MonoBehaviour
         meshRenderer = GetComponent<MeshRenderer>();
         Material[] mats = meshRenderer.sharedMaterials;
         outline = mats[1];
-        mats[1] = null;
+        mats[1] = mats[0];
         meshRenderer.sharedMaterials = mats;
     }
 
@@ -40,7 +40,7 @@ public class locat : MonoBehaviour
     public void SetOutline(bool active)
     {
         Material[] mats = meshRenderer.sharedMaterials;
-        mats[1] = active ? outline : null;
+        mats[1] = active ? outline : mats[0];
         meshRenderer.sharedMaterials = mats;
     }
 }

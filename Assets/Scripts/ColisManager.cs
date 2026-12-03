@@ -35,8 +35,8 @@ public class ColisManager : MonoBehaviour
         outline = mats[1];
         outlineMission = mats[2];
 
-        mats[1] = null;
-        mats[2] = null;
+        mats[1] = mats[0];
+        mats[2] = mats[0];
         float numberz = UnityEngine.Random.Range(-0.15f, 0.3f);
         float numbery = UnityEngine.Random.Range(0, 0.7f);
         float numberx = UnityEngine.Random.Range(-0.15f, 0.3f);
@@ -60,6 +60,8 @@ public class ColisManager : MonoBehaviour
         Index = ((100 - Life) * max) / 100;
         Material[] mats = meshRenderer.sharedMaterials;
         mats[0] = _Materials[Index];
+        mats[1] = mats[0];
+        mats[2] = mats[0];
         meshRenderer.sharedMaterials = mats;
     }
 
@@ -109,13 +111,13 @@ public class ColisManager : MonoBehaviour
         if (!isPickedup)
         {
             Debug.Log("afficher");
-            if (!isChosen) mats[1] = active ? outline : null;
+            if (!isChosen) mats[1] = active ? outline : mats[0];
             else mats[1] = active ? outline : outlineMission;
             gameObject.transform.GetChild(0).gameObject.SetActive(true);
         }
         else
         {
-            mats[1] = null;
+            mats[1] = mats[0];
             Debug.Log("pick");
             gameObject.transform.GetChild(0).gameObject.SetActive(false);
 

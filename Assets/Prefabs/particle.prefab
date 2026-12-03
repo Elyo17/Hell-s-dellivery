@@ -4001,7 +4001,7 @@ ParticleSystem:
         m_RotationOrder: 4
     maxLights: 20
   TrailModule:
-    enabled: 0
+    enabled: 1
     mode: 0
     ratio: 1
     lifetime:
@@ -4849,7 +4849,8 @@ ParticleSystemRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f96a8a9d353e7c0448240a02fd97937d, type: 2}
+  - {fileID: 2100000, guid: 14db77371a3c6f142912bfcec0e479de, type: 2}
+  - {fileID: 2100000, guid: 14db77371a3c6f142912bfcec0e479de, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

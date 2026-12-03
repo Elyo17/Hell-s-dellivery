@@ -6,7 +6,7 @@ public class GPS : MonoBehaviour
 {
     [Header("Références")]
     [SerializeField] private Transform player;
-    [SerializeField] private Transform destination;
+    public Transform destination;
 
     [Header("Réglages")]
     [SerializeField] private float refreshRate = 0.3f;

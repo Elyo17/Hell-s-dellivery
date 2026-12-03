@@ -27,6 +27,7 @@ public class MissionManager : MonoBehaviour
     public float missionTimer = 0f;
     public float missionTotalTimer = 0f;
 
+    public GameObject Gps;
 
     bool isSearching = false;
 
@@ -97,6 +98,7 @@ public class MissionManager : MonoBehaviour
         {
             int rand = Random.Range(0, _Locations.Count);
             goCurrentLocation = _Locations[rand];
+            Gps.GetComponent<GPS>().destination = goCurrentLocation.transform;
             float distance = Vector3.Distance(goPlayer.transform.position, goCurrentLocation.transform.position);
             // gestion du timer
             missionTimer = distance * timeByDistance;
@@ -147,7 +149,7 @@ public class MissionManager : MonoBehaviour
             goCurrentLocation.GetComponentInChildren<locat>().SetOutline(false);
             _tTime.text = "";
 
-
+            Gps.GetComponent<GPS>().ClearDestination();
         }
         else if ((isSearching) && colis == null)
         {
@@ -156,6 +158,8 @@ public class MissionManager : MonoBehaviour
             goCurrentColis = null;
             goCurrentLocation.GetComponentInChildren<locat>().SetOutline(false);
             _tTime.text = "";
+            Gps.GetComponent<GPS>().ClearDestination();
+
 
         }
     }
