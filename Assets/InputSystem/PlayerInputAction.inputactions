@@ -1,0 +1,155 @@
+{
+    "version": 1,
+    "name": "PlayerInputAction",
+    "maps": [
+        {
+            "name": "walk",
+            "id": "f8f3e377-42bb-479d-8255-8970ba5acfc9",
+            "actions": [
+                {
+                    "name": "jump",
+                    "type": "Button",
+                    "id": "2dc4deed-4901-4c7e-9c3e-048de89ad123",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "moveForward",
+                    "type": "Button",
+                    "id": "c14e607c-0a3c-4f80-9fca-5443accf6efd",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "moveBackward",
+                    "type": "Button",
+                    "id": "0bc40003-63d9-4537-b570-2ef5dcefdac1",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "moveToTheLeft",
+                    "type": "Button",
+                    "id": "03ac1632-a5ca-4052-84c8-a874de354b01",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "moveToTheRight",
+                    "type": "Button",
+                    "id": "3e3f953b-58a0-4226-9050-9d32e91b87fe",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "2b26e250-eac7-48fb-a669-a46cf53b3544",
+                    "path": "<Keyboard>/space",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "jump",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "a29f6b75-2e92-4444-903a-3f03f8ff98d4",
+                    "path": "<Keyboard>/z",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "moveForward",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "865b80f7-a4fd-415a-ac58-6457356cae77",
+                    "path": "<Keyboard>/s",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "moveBackward",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "c1d16fa6-c831-47cb-9d03-eff5027e06fe",
+                    "path": "<Keyboard>/q",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "moveToTheLeft",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "fea1569f-1c69-423e-9afa-822c8c63d5b2",
+                    "path": "<Keyboard>/d",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "moveToTheRight",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        },
+        {
+            "name": "vehicule",
+            "id": "ed41475a-35f5-4597-b07e-169a14349c06",
+            "actions": [],
+            "bindings": []
+        },
+        {
+            "name": "New action map",
+            "id": "ed5ae227-68a6-4b41-a4fb-981a70ef2a77",
+            "actions": [
+                {
+                    "name": "New action",
+                    "type": "Button",
+                    "id": "52de334f-df47-44b5-a8e2-850eef064f4a",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "38ce0ca0-08e5-4108-a3dd-9d5be212b426",
+                    "path": "",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "New action",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}

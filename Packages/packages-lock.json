@@ -1,5 +1,14 @@
 {
   "dependencies": {
+    "com.farah-ali-code.mvc-ui-toolkit-generator": {
+      "version": "https://github.com/Farah-Ali-code/mvc-ui-toolkit-generator.git?path=/Packages/com.farah-ali-code.mvc-ui-toolkit-generator",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.unity.test-framework": "1.6.0"
+      },
+      "hash": "ab730f0b09321b6200ef7197d432c5c773d9c031"
+    },
     "com.unity.ai.navigation": {
       "version": "2.0.14",
       "depth": 0,

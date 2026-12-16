@@ -1,3 +1,4 @@
+#if UNITY_EDITOR
 using UnityEngine;
 //nwe input sys
 using UnityEngine.InputSystem;
@@ -111,3 +112,4 @@ public class ShopInteraction : MonoBehaviour
         }
     }
 }
+#endif
