@@ -18,7 +18,7 @@ public class VideoController : IUISectionController
 
     public VideoData _data { get; private set; }
 
-    private const string PrefsKey = "rootUxmlPathFromRootUxml";
+    private const string PrefsKey = "videoController";
 
     private Dictionary<string, IUISectionController> _childControllers = new Dictionary<string, IUISectionController>();
     private Resolution[] _availableResolutions;
@@ -146,6 +146,7 @@ private void ApplyGameBrightness(float value)
         else
         {
             string json = PlayerPrefs.GetString(PrefsKey, string.Empty);
+            Debug.Log("load vidéo "+json.ToString());
             _data = string.IsNullOrWhiteSpace(json)
                 ? new VideoData()
                 : (JsonUtility.FromJson<VideoData>(json) ?? new VideoData());
@@ -153,6 +154,7 @@ private void ApplyGameBrightness(float value)
         }
 
         UpdateUi(false);
+        NotifyCallbacksFromData();
 
         if (LoadChildren)
         {
@@ -164,13 +166,26 @@ private void ApplyGameBrightness(float value)
         }
     }
 
+    public void NotifyCallbacksFromData()
+    {
+        if (_data == null) return;
+
+        OnVSyncToggleChanged(_data.VSyncToggle);
+        OnFpsLimitDropdownChanged(_data.FpsLimitDropdown);
+        OnGammaSliderChanged(_data.GammaSlider);
+
+        // Résolution d'abord, puis mode d'affichage pour garder le bon FullScreenMode
+        OnResolutionDropdownChanged(_data.ResolutionDropdown);
+        OnDisplayModeDropdownChanged(_data.DisplayModeDropdown);
+    }
+
     public void Save(bool SaveChildren = true)
     {
         // TODO: Utiliser la fonction de save récursive du framework pour sauvegarder cette section et ses sous-UI
         string json = JsonUtility.ToJson(_data);
         PlayerPrefs.SetString(PrefsKey, json);
         PlayerPrefs.Save();
-
+        Debug.Log("save vidéo "+json.ToString());
         if (SaveChildren)
         {
             foreach (var child in _childControllers)

@@ -15,7 +15,7 @@ public class AccessibilityController : IUISectionController
 
     public AccessibilityData _data { get; private set; }
 
-    private const string PrefsKey = "AccessibilityDataPrefsKey";
+    private const string PrefsKey = "accescibility";
 
     private Dictionary<string, IUISectionController> _childControllers = new Dictionary<string, IUISectionController>();
 
@@ -55,6 +55,7 @@ public class AccessibilityController : IUISectionController
         }
 
         UpdateUi(false);
+        NotifyCallbacksFromData();
 
         if (LoadChildren)
         {
@@ -64,6 +65,16 @@ public class AccessibilityController : IUISectionController
                 child.Value.UpdateUi();
             }
         }
+    }
+    public void NotifyCallbacksFromData()
+    {
+        if (_data == null) return;
+
+        OnLanguageDropdownChanged(_data.LanguageDropdown);
+        OnSubtitlesToggleChanged(_data.SubtitlesToggle);
+        OnSubtitleSizeDropdownChanged(_data.SubtitleSizeDropdown);
+        OnSubtitleBgToggleChanged(_data.SubtitleBgToggle);
+        OnColorblindDropdownChanged(_data.ColorblindDropdown);
     }
 
     public void Save(bool SaveChildren = true)
@@ -82,11 +93,24 @@ public class AccessibilityController : IUISectionController
         }
     }
 
-    public void UpdateUi(bool UpdateChildren = true)
+   public void UpdateUi(bool UpdateChildren = true)
     {
         if (_data == null || _view == null) return;
 
-        // TODO: Synchroniser les champs d'_view avec _data via SetValueWithoutNotify(...)
+        if (_view.LanguageDropdown != null && !string.IsNullOrEmpty(_data.LanguageDropdown))
+            _view.LanguageDropdown.SetValueWithoutNotify(_data.LanguageDropdown);
+
+        _view.SubtitlesToggle?.SetValueWithoutNotify(_data.SubtitlesToggle);
+
+        if (_view.SubtitleSizeDropdown != null && !string.IsNullOrEmpty(_data.SubtitleSizeDropdown))
+            _view.SubtitleSizeDropdown.SetValueWithoutNotify(_data.SubtitleSizeDropdown);
+
+        _view.SubtitleBgToggle?.SetValueWithoutNotify(_data.SubtitleBgToggle);
+
+        if (_view.ColorblindDropdown != null && !string.IsNullOrEmpty(_data.ColorblindDropdown))
+            _view.ColorblindDropdown.SetValueWithoutNotify(_data.ColorblindDropdown);
+
+        NotifyCallbacksFromData();
 
         if (UpdateChildren)
         {

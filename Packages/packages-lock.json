@@ -1,14 +1,5 @@
 {
   "dependencies": {
-    "com.farah-ali-code.mvc-ui-toolkit-generator": {
-      "version": "https://github.com/Farah-Ali-code/mvc-ui-toolkit-generator.git?path=/Packages/com.farah-ali-code.mvc-ui-toolkit-generator",
-      "depth": 0,
-      "source": "git",
-      "dependencies": {
-        "com.unity.test-framework": "1.6.0"
-      },
-      "hash": "ab730f0b09321b6200ef7197d432c5c773d9c031"
-    },
     "com.autodesk.fbx": {
       "version": "5.1.5",
       "depth": 1,
@@ -16,8 +7,17 @@
       "dependencies": {},
       "url": "https://packages.unity.com"
     },
+    "com.farah-ali-code.mvc-ui-toolkit-generator": {
+      "version": "https://github.com/Farah-Ali-code/mvc-ui-toolkit-generator.git?path=/Packages/com.farah-ali-code.mvc-ui-toolkit-generator",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.unity.test-framework": "1.6.0"
+      },
+      "hash": "7c5cd145e1f606f21fe5048af0f925f6554bce2a"
+    },
     "com.unity.ai.navigation": {
-      "version": "2.0.14",
+      "version": "2.0.17",
       "depth": 0,
       "source": "registry",
       "dependencies": {

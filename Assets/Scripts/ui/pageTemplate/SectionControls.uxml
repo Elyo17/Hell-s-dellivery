@@ -25,7 +25,7 @@
             <ui:DropdownField name="AimModeDropdown" value="Maintenir (Hold)" class="option-control"/>
         </ui:VisualElement>
         <ui:Label text="Configuration des touches (Keybindings)" class="subsection-title"/>
-        <ui:VisualElement name="KeybindingsContainer" class="keybindings-list">
+        <ui:VisualElement name="dynamicBindings" class="keybindings-list">
             <ui:VisualElement class="option-row">
                 <ui:Label text="Avancer" class="option-label"/>
                 <ui:Button name="BindMoveForward" text="Z" class="keybind-button"/>

@@ -92,41 +92,47 @@
         {
             _controller.OnAimModeDropdownChanged(evt.newValue);
         });
-        if (BindMoveForward != null)
-        {
-            BindMoveForward.clicked += () =>
-            {
-                _controller.OnBindMoveForwardChanged(null);
-            };
-        }
-        if (BindMoveBackward != null)
-        {
-            BindMoveBackward.clicked += () =>
-            {
-                _controller.OnBindMoveBackwardChanged(null);
-            };
-        }
-        if (BindMoveLeft != null)
-        {
-            BindMoveLeft.clicked += () =>
-            {
-                _controller.OnBindMoveLeftChanged(null);
-            };
-        }
-        if (BindMoveRight != null)
-        {
-            BindMoveRight.clicked += () =>
-            {
-                _controller.OnBindMoveRightChanged(null);
-            };
-        }
-        if (BindInteract != null)
-        {
-            BindInteract.clicked += () =>
-            {
-                _controller.OnBindInteractChanged(null);
-            };
-        }
+        
     }
+
+    public void BuildDynamicBindings(IEnumerable<string> actionNames, ControlsData data)
+{
+    var container = root.Q<VisualElement>("dynamicBindings");
+    if (container == null) return;
+
+    container.Clear();
+
+    foreach (var actionName in actionNames)
+    {
+        var row = new VisualElement { name = $"row_{actionName}" };
+        row.AddToClassList("option-row");
+
+        var label = new Label(actionName);
+        label.AddToClassList("option-label");
+
+        var button = new Button { name = $"btn_{actionName}" };
+        button.AddToClassList("keybind-button");
+        button.text = data.GetBinding(actionName);
+
+        button.RegisterCallback<ClickEvent>(_ =>
+        {
+            _controller.StartDynamicInputRebinding(actionName);
+        });
+
+        row.Add(label);
+        row.Add(button);
+        container.Add(row);
+    }
+}
+
+public void UpdateBindingDisplay(string actionName, string displayText)
+{
+    var container = root.Q<VisualElement>("dynamicBindings");
+    var button = container?.Q<Button>($"btn_{actionName}");
+    if (button != null)
+    {
+        button.text = displayText;
+    }
+}
     }
     

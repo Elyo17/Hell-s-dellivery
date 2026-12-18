@@ -198,6 +198,63 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &15486988
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1828339294311950568, guid: 64149d5943cb9974797078ea8b74ded1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 6.05479
+      objectReference: {fileID: 0}
+    - target: {fileID: 1828339294311950568, guid: 64149d5943cb9974797078ea8b74ded1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.11126
+      objectReference: {fileID: 0}
+    - target: {fileID: 1828339294311950568, guid: 64149d5943cb9974797078ea8b74ded1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 2.81263
+      objectReference: {fileID: 0}
+    - target: {fileID: 1828339294311950568, guid: 64149d5943cb9974797078ea8b74ded1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1828339294311950568, guid: 64149d5943cb9974797078ea8b74ded1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1828339294311950568, guid: 64149d5943cb9974797078ea8b74ded1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1828339294311950568, guid: 64149d5943cb9974797078ea8b74ded1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1828339294311950568, guid: 64149d5943cb9974797078ea8b74ded1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1828339294311950568, guid: 64149d5943cb9974797078ea8b74ded1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1828339294311950568, guid: 64149d5943cb9974797078ea8b74ded1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6768184266025447396, guid: 64149d5943cb9974797078ea8b74ded1, type: 3}
+      propertyPath: m_Name
+      value: MainMenu_UI
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 64149d5943cb9974797078ea8b74ded1, type: 3}
 --- !u!1 &148065414
 GameObject:
   m_ObjectHideFlags: 0
@@ -213,6 +270,7 @@ GameObject:
   - component: {fileID: 148065416}
   - component: {fileID: 148065421}
   - component: {fileID: 148065422}
+  - component: {fileID: 148065423}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -355,6 +413,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::inputFuncitons
   moveSpeed: 6
   jumpForce: 6
+  mainMenuLauncher: {fileID: 410022518}
 --- !u!54 &148065422
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -382,6 +441,18 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &148065423
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 148065414}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2081aa29f66066b47adf524b5d5c8b30, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::uiLauncher
 --- !u!1001 &276049140
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -617,6 +688,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShopInteraction
   shopUI: {fileID: 0}
   controlsAsset: {fileID: 0}
+--- !u!114 &410022518 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5647643014359288106, guid: 64149d5943cb9974797078ea8b74ded1, type: 3}
+  m_PrefabInstance: {fileID: 15486988}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2081aa29f66066b47adf524b5d5c8b30, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::uiLauncher
 --- !u!1001 &832064210
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1152,3 +1234,4 @@ SceneRoots:
   - {fileID: 394881998}
   - {fileID: 24804}
   - {fileID: 1732465518}
+  - {fileID: 15486988}

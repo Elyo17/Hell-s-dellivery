@@ -141,6 +141,16 @@ public partial class @PlayerInputAction: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""openMainMenu"",
+                    ""type"": ""Button"",
+                    ""id"": ""42a3ddb8-6573-4858-b699-61f3fce53099"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -198,6 +208,17 @@ public partial class @PlayerInputAction: IInputActionCollection2, IDisposable
                     ""action"": ""moveToTheRight"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""2219fb9b-ed32-4232-8e6b-1e85afb9190d"",
+                    ""path"": ""<Keyboard>/escape"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""openMainMenu"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         },
@@ -246,6 +267,7 @@ public partial class @PlayerInputAction: IInputActionCollection2, IDisposable
         m_walk_moveBackward = m_walk.FindAction("moveBackward", throwIfNotFound: true);
         m_walk_moveToTheLeft = m_walk.FindAction("moveToTheLeft", throwIfNotFound: true);
         m_walk_moveToTheRight = m_walk.FindAction("moveToTheRight", throwIfNotFound: true);
+        m_walk_openMainMenu = m_walk.FindAction("openMainMenu", throwIfNotFound: true);
         // vehicule
         m_vehicule = asset.FindActionMap("vehicule", throwIfNotFound: true);
         // New action map
@@ -338,6 +360,7 @@ public partial class @PlayerInputAction: IInputActionCollection2, IDisposable
     private readonly InputAction m_walk_moveBackward;
     private readonly InputAction m_walk_moveToTheLeft;
     private readonly InputAction m_walk_moveToTheRight;
+    private readonly InputAction m_walk_openMainMenu;
     /// <summary>
     /// Provides access to input actions defined in input action map "walk".
     /// </summary>
@@ -369,6 +392,10 @@ public partial class @PlayerInputAction: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "walk/moveToTheRight".
         /// </summary>
         public InputAction @moveToTheRight => m_Wrapper.m_walk_moveToTheRight;
+        /// <summary>
+        /// Provides access to the underlying input action "walk/openMainMenu".
+        /// </summary>
+        public InputAction @openMainMenu => m_Wrapper.m_walk_openMainMenu;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -410,6 +437,9 @@ public partial class @PlayerInputAction: IInputActionCollection2, IDisposable
             @moveToTheRight.started += instance.OnMoveToTheRight;
             @moveToTheRight.performed += instance.OnMoveToTheRight;
             @moveToTheRight.canceled += instance.OnMoveToTheRight;
+            @openMainMenu.started += instance.OnOpenMainMenu;
+            @openMainMenu.performed += instance.OnOpenMainMenu;
+            @openMainMenu.canceled += instance.OnOpenMainMenu;
         }
 
         /// <summary>
@@ -436,6 +466,9 @@ public partial class @PlayerInputAction: IInputActionCollection2, IDisposable
             @moveToTheRight.started -= instance.OnMoveToTheRight;
             @moveToTheRight.performed -= instance.OnMoveToTheRight;
             @moveToTheRight.canceled -= instance.OnMoveToTheRight;
+            @openMainMenu.started -= instance.OnOpenMainMenu;
+            @openMainMenu.performed -= instance.OnOpenMainMenu;
+            @openMainMenu.canceled -= instance.OnOpenMainMenu;
         }
 
         /// <summary>
@@ -692,6 +725,13 @@ public partial class @PlayerInputAction: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnMoveToTheRight(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "openMainMenu" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnOpenMainMenu(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "vehicule" which allows adding and removing callbacks.

@@ -15,7 +15,7 @@ public class RootBackgroundController : IUISectionController
 
     public RootBackgroundData _data { get; private set; }
 
-    private const string PrefsKey = "rootUxmlPathFromRootUxml";
+    private const string PrefsKey = "RootBackground";
     private const string ActiveTabClass = "tab-active";
 
     public VideoController childVideoController;
@@ -36,6 +36,9 @@ public class RootBackgroundController : IUISectionController
         InitTabButtons();
         initAndCreateChildren(rootVisualElement);
         _data = new RootBackgroundData();
+        HideAllChildren();
+        Show();
+        Load(true);
     }
 
     private void InitTabButtons()
