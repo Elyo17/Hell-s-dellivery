@@ -77,6 +77,7 @@
     width: 100%;
     padding: 2% 4%;
     background-color: rgb(22, 36, 22);
+    padding-top: 0%;
 }
 
 .tab-section {
@@ -290,6 +291,12 @@
 .content-scrollview .unity-scroller__low-button,
 .content-scrollview .unity-scroller__high-button {
     display: none;
+    position: relative;
+}
+
+.unity-scroll-view_vertical-scroller{
+        display: none;
+    position: relative;
 }
 
 .page {

@@ -52,6 +52,22 @@
             BindInputEvents();
         }
 
+        public void postProcess()
+    {
+        var scrollView = root.Q<ScrollView>("mainWindow"); // ou sans nom si une seule
+
+        if (scrollView != null)
+        {
+            foreach (var btn in scrollView.Query<RepeatButton>().ToList())
+            {
+                if (btn.ClassListContains("unity-scroller__low-button") ||
+                    btn.ClassListContains("unity-scroller__high-button"))
+                {
+                    btn.style.display = DisplayStyle.None;
+                }
+            }
+        }
+    }
         public void BindInputEvents()
         {
             if (_controller == null) return;
